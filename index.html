@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CODEFORGE ARENA</title>
+    <meta
+      name="description"
+      content="Offline programming competition application with timed challenges, hybrid result encryption, and separate organizer evaluation."
+    />
+    <meta property="og:title" content="CODEFORGE ARENA" />
+    <meta
+      property="og:description"
+      content="Offline programming competition application with timed challenges, hybrid result encryption, and separate organizer evaluation."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand-zone">
+            <span class="brand-title">CODEFORGE ARENA</span>
+          </div>
+
+          <div id="topbar-session" class="session-zone hidden" aria-live="polite">
+            <span id="topbar-team" class="session-meta"></span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="topbar-progress" class="session-meta tabular-nums"></span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="topbar-global-timer" class="global-timer tabular-nums">15:00</span>
+          </div>
+
+          <div class="action-zone">
+            <button
+              id="theme-toggle"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              aria-label="Toggle light or dark appearance"
+            >
+              <svg id="icon-sun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <span id="theme-label">Dark</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container">
+        <!-- Question bank load error / local file fallback -->
+        <section id="load-error-panel" class="panel error-panel hidden" role="alert">
+          <h2>Unable to load questions.json automatically</h2>
+          <p id="load-error-message" class="muted-text"></p>
+          <div class="file-fallback-row">
+            <label class="btn btn-primary" for="questions-file-input">
+              Select questions.json
+            </label>
+            <input
+              id="questions-file-input"
+              type="file"
+              accept=".json,application/json"
+              class="sr-only"
+            />
+          </div>
+        </section>
+
+        <!-- VIEW 1: Team Registration -->
+        <section id="view-registration" class="view-section">
+          <div class="registration-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h1>Team Registration</h1>
+                <p class="muted-text">
+                  Register your team to begin a timed 15-minute competition attempt. Each team receives a fresh session.
+                </p>
+              </div>
+
+              <form id="registration-form" novalidate>
+                <div class="field-group">
+                  <label for="team-name" class="field-label">Team Name</label>
+                  <input
+                    id="team-name"
+                    name="teamName"
+                    type="text"
+                    class="text-input"
+                    placeholder="Enter team name"
+                    maxlength="60"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <span class="field-label">Team Members (2 to 4)</span>
+                    <button
+                      id="add-member-btn"
+                      type="button"
+                      class="btn btn-ghost btn-xs"
+                    >
+                      + Add Member
+                    </button>
+                  </div>
+                  <div id="members-list" class="members-list"></div>
+                </div>
+
+                <div id="registration-error" class="form-error hidden" role="alert"></div>
+
+                <div class="form-actions">
+                  <button
+                    id="start-competition-btn"
+                    type="submit"
+                    class="btn btn-primary btn-lg"
+                  >
+                    Start Competition
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="panel rules-panel">
+              <h2>Competition Format</h2>
+              <dl class="rules-list">
+                <div class="rule-row">
+                  <dt>Global Duration</dt>
+                  <dd class="tabular-nums">15 minutes (15 questions)</dd>
+                </div>
+                <div class="rule-row">
+                  <dt>Speed Bonus Window</dt>
+                  <dd class="tabular-nums">80 seconds from first open</dd>
+                </div>
+                <div class="rule-row">
+                  <dt>Difficulty &amp; Marks</dt>
+                  <dd>Easy: 5 (+3) · Normal: 10 (+5) · Hard: 15 (+8)</dd>
+                </div>
+                <div class="rule-row">
+                  <dt>Matching Questions</dt>
+                  <dd>Partial marks awarded per correct pair</dd>
+                </div>
+                <div class="rule-row">
+                  <dt>Negative Marking</dt>
+                  <dd>−1 mark on selected marked questions only</dd>
+                </div>
+                <div class="rule-row">
+                  <dt>Submission Lock</dt>
+                  <dd>Submitted answers are locked immediately</dd>
+                </div>
+              </dl>
+              <p class="rules-note">
+                Bonus timers begin when a question is opened for the first time and continue running if you navigate to another question.
+              </p>
+            </aside>
+          </div>
+
+          <section id="completed-history-section" class="panel history-panel hidden">
+            <div class="history-header">
+              <div>
+                <h2>Completed Team Attempts</h2>
+                <p class="muted-text">
+                  Encrypted results stored locally on this machine so no completed submission is lost.
+                </p>
+              </div>
+              <button id="clear-history-btn" type="button" class="btn btn-ghost btn-sm">
+                Clear Stored History
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Team</th>
+                    <th>Members</th>
+                    <th>Attempt ID</th>
+                    <th>Submitted</th>
+                    <th>Elapsed</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="completed-history-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW 2: Active Competition Arena -->
+        <section id="view-arena" class="view-section hidden">
+          <!-- Overview Grid of all 15 Question Cards -->
+          <div id="arena-overview">
+            <div class="arena-toolbar">
+              <div>
+                <h1>Question Board</h1>
+                <p class="muted-text">
+                  Select a card to reveal the question and start its 80-second speed bonus window.
+                </p>
+              </div>
+              <div class="arena-toolbar-actions">
+                <button id="finish-early-btn" type="button" class="btn btn-secondary">
+                  Finish Attempt Early
+                </button>
+              </div>
+            </div>
+
+            <div id="question-cards-grid" class="question-cards-grid"></div>
+          </div>
+
+          <!-- Focused Question Workspace -->
+          <div id="arena-workspace" class="workspace-layout hidden">
+            <aside class="workspace-sidebar">
+              <div class="sidebar-top">
+                <button id="back-to-grid-btn" type="button" class="btn btn-secondary btn-sm btn-full">
+                  All Questions Grid
+                </button>
+              </div>
+              <div id="sidebar-question-list" class="sidebar-question-list"></div>
+              <div class="sidebar-bottom">
+                <button id="sidebar-finish-btn" type="button" class="btn btn-ghost btn-sm btn-full">
+                  Finish Attempt Early
+                </button>
+              </div>
+            </aside>
+
+            <div class="workspace-main panel">
+              <div class="question-header">
+                <div class="question-header-top">
+                  <div class="question-title-group">
+                    <h2 id="active-q-id" class="question-id"></h2>
+                    <span id="active-q-meta" class="question-meta"></span>
+                  </div>
+                  <div id="language-switcher" class="segmented-control hidden" role="group" aria-label="Code language"></div>
+                </div>
+
+                <div id="bonus-timer-box" class="bonus-bar-wrap">
+                  <div class="bonus-bar-header">
+                    <span id="bonus-status-label" class="bonus-label"></span>
+                    <span id="bonus-countdown" class="bonus-countdown tabular-nums"></span>
+                  </div>
+                  <div class="bonus-track">
+                    <div id="bonus-fill" class="bonus-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="question-body" class="question-body"></div>
+
+              <div id="question-error" class="form-error hidden" role="alert"></div>
+
+              <div class="question-footer">
+                <div class="question-footer-left">
+                  <span id="locked-notice" class="locked-notice hidden">
+                    Submitted and permanently locked.
+                  </span>
+                </div>
+                <div class="question-footer-right">
+                  <button id="submit-question-btn" type="button" class="btn btn-primary">
+                    Submit Answer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: Completion & Encrypted Result Export -->
+        <section id="view-completion" class="view-section hidden">
+          <div class="panel completion-panel">
+            <div class="panel-header">
+              <h1 id="completion-heading">Attempt Completed</h1>
+              <p id="completion-subtitle" class="muted-text">
+                Your responses have been locked and encrypted for organizer evaluation.
+              </p>
+            </div>
+
+            <dl class="summary-grid">
+              <div class="summary-item">
+                <dt>Team Name</dt>
+                <dd id="comp-team"></dd>
+              </div>
+              <div class="summary-item">
+                <dt>Members</dt>
+                <dd id="comp-members"></dd>
+              </div>
+              <div class="summary-item">
+                <dt>Attempt ID</dt>
+                <dd id="comp-attempt-id" class="mono tabular-nums"></dd>
+              </div>
+              <div class="summary-item">
+                <dt>Status</dt>
+                <dd id="comp-status"></dd>
+              </div>
+              <div class="summary-item">
+                <dt>Questions Submitted</dt>
+                <dd id="comp-submitted" class="tabular-nums"></dd>
+              </div>
+              <div class="summary-item">
+                <dt>Completion Time</dt>
+                <dd id="comp-elapsed" class="tabular-nums"></dd>
+              </div>
+            </dl>
+
+            <div class="export-actions">
+              <button id="export-result-btn" type="button" class="btn btn-primary btn-lg">
+                Export Result (.json)
+              </button>
+              <button id="copy-result-btn" type="button" class="btn btn-secondary btn-lg">
+                Copy Encrypted JSON
+              </button>
+              <button id="next-team-btn" type="button" class="btn btn-ghost btn-lg">
+                Register Next Team
+              </button>
+            </div>
+
+            <div id="export-feedback" class="export-feedback hidden" aria-live="polite"></div>
+
+            <div class="encrypted-preview-wrap">
+              <label for="encrypted-json-preview" class="field-label">
+                Encrypted Result Payload
+              </label>
+              <textarea
+                id="encrypted-json-preview"
+                class="code-textarea"
+                rows="7"
+                readonly
+              ></textarea>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- In-page Confirmation Dialog (replaces window.confirm) -->
+      <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="modal-dialog panel">
+          <h2 id="confirm-title">Finish Attempt Early?</h2>
+          <p id="confirm-message" class="muted-text"></p>
+          <div class="modal-actions">
+            <button id="confirm-cancel-btn" type="button" class="btn btn-ghost">
+              Continue Attempt
+            </button>
+            <button id="confirm-ok-btn" type="button" class="btn btn-primary">
+              Finish &amp; Encrypt Result
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

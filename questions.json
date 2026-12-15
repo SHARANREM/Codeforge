@@ -1,0 +1,457 @@
+{
+  "event": "CODEFORGE ARENA",
+  "global_time_seconds": 900,
+  "default_bonus_time_seconds": 80,
+  "questions": [
+    {
+      "id": "Q01",
+      "difficulty": "Easy",
+      "type": "True/False",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 5,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": true,
+      "negative_marks": 1,
+      "question": "A stack follows the FIFO (First In, First Out) principle.",
+      "options": [
+        { "id": "A", "text": "True" },
+        { "id": "B", "text": "False" }
+      ]
+    },
+    {
+      "id": "Q0111",
+      "difficulty": "Easy",
+      "type": "True/False",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 5,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": true,
+      "negative_marks": 1,
+      "question": "A stack follows the FIFO (First In, First Out) principle.",
+      "options": [
+        { "id": "A", "text": "True" },
+        { "id": "B", "text": "False" }
+      ]
+    },
+    {
+      "id": "Q01123",
+      "difficulty": "Easy",
+      "type": "True/False",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 5,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": true,
+      "negative_marks": 1,
+      "question": "A stack follows the FIFO (First In, First Out) principle.",
+      "options": [
+        { "id": "A", "text": "True" },
+        { "id": "B", "text": "False" }
+      ]
+    },
+    {
+      "id": "Q011234",
+      "difficulty": "Easy",
+      "type": "True/False",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 5,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": true,
+      "negative_marks": 1,
+      "question": "A stack follows the FIFO (First In, First Out) principle.",
+      "options": [
+        { "id": "A", "text": "True" },
+        { "id": "B", "text": "False" }
+      ]
+    },
+    {
+      "id": "Q02",
+      "difficulty": "Easy",
+      "type": "Predict the Output",
+      "language": "Independent",
+      "allow_language_switch": true,
+      "default_language": "Pseudocode",
+      "base_marks": 5,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Consider the following algorithm. What is the output?",
+      "code_by_language": {
+        "Pseudocode": "values = [2, 4, 6, 8]\ntotal = 0\n\nFOR EACH value IN values:\n    total = total + (value / 2)\n\nPRINT total",
+        "Python": "values = [2, 4, 6, 8]\ntotal = 0\n\nfor value in values:\n    total = total + (value // 2)\n\nprint(total)",
+        "C++": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int values[] = {2, 4, 6, 8};\n    int total = 0;\n\n    for (int value : values) {\n        total = total + (value / 2);\n    }\n\n    cout << total;\n    return 0;\n}",
+        "Java": "public class Main {\n    public static void main(String[] args) {\n        int[] values = {2, 4, 6, 8};\n        int total = 0;\n\n        for (int value : values) {\n            total = total + (value / 2);\n        }\n\n        System.out.println(total);\n    }\n}"
+      },
+      "options": [
+        { "id": "A", "text": "8" },
+        { "id": "B", "text": "10" },
+        { "id": "C", "text": "12" },
+        { "id": "D", "text": "20" }
+      ]
+    },
+    {
+      "id": "Q03",
+      "difficulty": "Easy",
+      "type": "Match the Following",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 8,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "marks_per_pair": 2,
+      "question": "Match the data structures with their primary characteristics. (2 marks per correct pair.)",
+      "left_items": [
+        "Stack",
+        "Queue",
+        "Array",
+        "Hash Table"
+      ],
+      "right_items": [
+        "FIFO",
+        "Key-value lookup",
+        "LIFO",
+        "Indexed storage"
+      ]
+    },
+    {
+      "id": "Q04",
+      "difficulty": "Easy",
+      "type": "Select the Correct Code",
+      "language": "Independent",
+      "allow_language_switch": true,
+      "default_language": "Python",
+      "base_marks": 5,
+      "bonus_marks": 3,
+      "bonus_time_seconds": 80,
+      "negative_marking": true,
+      "negative_marks": 1,
+      "question": "Which condition correctly checks whether an integer n is even?",
+      "options": [
+        {
+          "id": "A",
+          "text": "n % 2 == 1",
+          "code_by_language": {
+            "Python": "if n % 2 == 1:",
+            "C++": "if (n % 2 == 1)",
+            "Java": "if (n % 2 == 1)"
+          }
+        },
+        {
+          "id": "B",
+          "text": "n / 2 == 0",
+          "code_by_language": {
+            "Python": "if n / 2 == 0:",
+            "C++": "if (n / 2 == 0)",
+            "Java": "if (n / 2 == 0)"
+          }
+        },
+        {
+          "id": "C",
+          "text": "n % 2 == 0",
+          "code_by_language": {
+            "Python": "if n % 2 == 0:",
+            "C++": "if (n % 2 == 0)",
+            "Java": "if (n % 2 == 0)"
+          }
+        },
+        {
+          "id": "D",
+          "text": "n * 2 == 0",
+          "code_by_language": {
+            "Python": "if n * 2 == 0:",
+            "C++": "if (n * 2 == 0)",
+            "Java": "if (n * 2 == 0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "difficulty": "Normal",
+      "type": "Find the Bug",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 10,
+      "bonus_marks": 5,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "The following binary search implementation contains an error. Which correction makes the algorithm consistent with a half-open interval [left, right)?",
+      "code_language": "Python",
+      "code": "def binary_search(arr, target):\n    left = 0\n    right = len(arr)\n\n    while left < right:\n        mid = (left + right) // 2\n\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return -1",
+      "options": [
+        { "id": "A", "text": "Change right = len(arr) to right = len(arr) - 1." },
+        { "id": "B", "text": "Change right = mid - 1 to right = mid." },
+        { "id": "C", "text": "Change while left < right to while left <= right." },
+        { "id": "D", "text": "Change left = mid + 1 to left = mid." }
+      ]
+    },
+    {
+      "id": "Q06",
+      "difficulty": "Normal",
+      "type": "Predict the Output",
+      "language": "Independent",
+      "allow_language_switch": true,
+      "default_language": "Pseudocode",
+      "base_marks": 10,
+      "bonus_marks": 5,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Trace the nested loops below. What is the output?",
+      "code_by_language": {
+        "Pseudocode": "count = 0\n\nFOR i FROM 0 TO 2:\n    FOR j FROM 0 TO 1:\n        count = count + 1\n\nPRINT count",
+        "Python": "count = 0\n\nfor i in range(0, 3):\n    for j in range(0, 2):\n        count = count + 1\n\nprint(count)",
+        "C++": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int count = 0;\n\n    for (int i = 0; i <= 2; i++) {\n        for (int j = 0; j <= 1; j++) {\n            count = count + 1;\n        }\n    }\n\n    cout << count;\n    return 0;\n}",
+        "Java": "public class Main {\n    public static void main(String[] args) {\n        int count = 0;\n\n        for (int i = 0; i <= 2; i++) {\n            for (int j = 0; j <= 1; j++) {\n                count = count + 1;\n            }\n        }\n\n        System.out.println(count);\n    }\n}"
+      },
+      "options": [
+        { "id": "A", "text": "3" },
+        { "id": "B", "text": "5" },
+        { "id": "C", "text": "6" },
+        { "id": "D", "text": "9" }
+      ]
+    },
+    {
+      "id": "Q07",
+      "difficulty": "Normal",
+      "type": "Arrange Code Blocks",
+      "language": "Independent",
+      "allow_language_switch": true,
+      "default_language": "Pseudocode",
+      "base_marks": 10,
+      "bonus_marks": 5,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Arrange the required blocks in order to create a function that correctly checks whether a string is a palindrome. Leave any incorrect distractor block out of your solution.",
+      "blocks": [
+        {
+          "id": "B2",
+          "text": "RETURN s == reverse(s)",
+          "code_by_language": {
+            "Pseudocode": "    RETURN s == reverse(s)",
+            "Python": "    return s == s[::-1]",
+            "C++": "    return s == string(s.rbegin(), s.rend());",
+            "Java": "    return s.equals(new StringBuilder(s).reverse().toString());"
+          }
+        },
+        {
+          "id": "B4",
+          "text": "END FUNCTION",
+          "code_by_language": {
+            "Pseudocode": "END FUNCTION",
+            "Python": "# end of function",
+            "C++": "}",
+            "Java": "}"
+          }
+        },
+        {
+          "id": "B3",
+          "text": "RETURN s == s[1:]",
+          "code_by_language": {
+            "Pseudocode": "    RETURN s == s[1:]",
+            "Python": "    return s == s[1:]",
+            "C++": "    return s == s.substr(1);",
+            "Java": "    return s.equals(s.substring(1));"
+          }
+        },
+        {
+          "id": "B1",
+          "text": "FUNCTION isPalindrome(s)",
+          "code_by_language": {
+            "Pseudocode": "FUNCTION isPalindrome(s)",
+            "Python": "def is_palindrome(s):",
+            "C++": "bool isPalindrome(string s) {",
+            "Java": "static boolean isPalindrome(String s) {"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "difficulty": "Normal",
+      "type": "Match the Following",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 10,
+      "bonus_marks": 5,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "marks_per_pair": 2.5,
+      "question": "Match each algorithm or data structure with its expected time complexity. (2.5 marks per correct pair.)",
+      "left_items": [
+        "Linear Search",
+        "Binary Search",
+        "Merge Sort",
+        "Hash Table Lookup"
+      ],
+      "right_items": [
+        "O(n log n)",
+        "O(1) average case",
+        "O(n)",
+        "O(log n)"
+      ]
+    },
+    {
+      "id": "Q09",
+      "difficulty": "Normal",
+      "type": "Algorithm Detective",
+      "language": "Independent",
+      "allow_language_switch": false,
+      "base_marks": 10,
+      "bonus_marks": 5,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Given an array of integers and a target value, determine whether two different elements add up to the target.\n\nWhich approach provides expected O(n) time complexity?",
+      "options": [
+        { "id": "A", "text": "Compare every possible pair using nested loops." },
+        { "id": "B", "text": "Sort the array and compare every pair." },
+        { "id": "C", "text": "Use a hash set to check whether the complement of each element has already appeared." },
+        { "id": "D", "text": "Use binary search independently for every possible pair." }
+      ]
+    },
+    {
+      "id": "Q10",
+      "difficulty": "Normal",
+      "type": "Find the Bug",
+      "language": "Independent",
+      "allow_language_switch": true,
+      "default_language": "Python",
+      "base_marks": 10,
+      "bonus_marks": 5,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "The following function should return the maximum value in a non-empty integer array. What is the problem?",
+      "code_by_language": {
+        "Python": "def find_max(arr):\n    maximum = 0\n\n    for value in arr:\n        if value > maximum:\n            maximum = value\n\n    return maximum",
+        "C++": "#include <vector>\nusing namespace std;\n\nint findMax(const vector<int>& arr) {\n    int maximum = 0;\n\n    for (int value : arr) {\n        if (value > maximum) {\n            maximum = value;\n        }\n    }\n\n    return maximum;\n}",
+        "Java": "public static int findMax(int[] arr) {\n    int maximum = 0;\n\n    for (int value : arr) {\n        if (value > maximum) {\n            maximum = value;\n        }\n    }\n\n    return maximum;\n}"
+      },
+      "options": [
+        { "id": "A", "text": "The loop must start from index 1." },
+        { "id": "B", "text": "Initializing maximum to 0 fails when every array element is negative." },
+        { "id": "C", "text": "The comparison must use less than." },
+        { "id": "D", "text": "The function must sort the array first." }
+      ]
+    },
+    {
+      "id": "Q11",
+      "difficulty": "Hard",
+      "type": "Predict the Output",
+      "language": "Python",
+      "allow_language_switch": false,
+      "base_marks": 15,
+      "bonus_marks": 8,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Analyze the following Python code. What is the output?",
+      "code_language": "Python",
+      "code": "def add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))\nprint(add_item(3, []))",
+      "options": [
+        { "id": "A", "text": "[1]\n[2]\n[3]", "is_code": true },
+        { "id": "B", "text": "[1]\n[1, 2]\n[3]", "is_code": true },
+        { "id": "C", "text": "[1]\n[1, 2]\n[1, 2, 3]", "is_code": true },
+        { "id": "D", "text": "Error\nError\nError", "is_code": true }
+      ]
+    },
+    {
+      "id": "Q12",
+      "difficulty": "Hard",
+      "type": "Predict the Output",
+      "language": "Python",
+      "allow_language_switch": false,
+      "base_marks": 15,
+      "bonus_marks": 8,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Analyze the following Python code. What is the output?",
+      "code_language": "Python",
+      "code": "original = [[1, 2], [3, 4]]\nshallow = original.copy()\n\noriginal[0][0] = 99\nshallow[1] = [7, 8]\n\nprint(original)\nprint(shallow)",
+      "options": [
+        { "id": "A", "text": "[[1, 2], [3, 4]]\n[[1, 2], [3, 4]]", "is_code": true },
+        { "id": "B", "text": "[[99, 2], [3, 4]]\n[[99, 2], [7, 8]]", "is_code": true },
+        { "id": "C", "text": "[[99, 2], [7, 8]]\n[[99, 2], [7, 8]]", "is_code": true },
+        { "id": "D", "text": "Error\nError", "is_code": true }
+      ]
+    },
+    {
+      "id": "Q13",
+      "difficulty": "Hard",
+      "type": "Predict the Output",
+      "language": "C++",
+      "allow_language_switch": false,
+      "base_marks": 15,
+      "bonus_marks": 8,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Analyze the following C++ program. What is the output?",
+      "code_language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nvoid change(int x, int &y) {\n    x = 50;\n    y = 60;\n}\n\nint main() {\n    int a = 10, b = 20;\n    change(a, b);\n    cout << a << \" \" << b;\n}",
+      "options": [
+        { "id": "A", "text": "50 60", "is_code": true },
+        { "id": "B", "text": "10 60", "is_code": true },
+        { "id": "C", "text": "50 20", "is_code": true },
+        { "id": "D", "text": "10 20", "is_code": true }
+      ]
+    },
+    {
+      "id": "Q14",
+      "difficulty": "Hard",
+      "type": "Predict the Output",
+      "language": "C++",
+      "allow_language_switch": false,
+      "base_marks": 15,
+      "bonus_marks": 8,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Analyze the following C++ program. What is the output?",
+      "code_language": "C++",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> v = {10, 20};\n\n    for (auto x : v) {\n        x *= 2;\n    }\n\n    for (auto x : v) {\n        cout << x << \" \";\n    }\n}",
+      "options": [
+        { "id": "A", "text": "20 40", "is_code": true },
+        { "id": "B", "text": "10 20", "is_code": true },
+        { "id": "C", "text": "20 20", "is_code": true },
+        { "id": "D", "text": "Compilation error", "is_code": true }
+      ]
+    },
+    {
+      "id": "Q15",
+      "difficulty": "Hard",
+      "type": "Predict the Output",
+      "language": "Java",
+      "allow_language_switch": false,
+      "base_marks": 15,
+      "bonus_marks": 8,
+      "bonus_time_seconds": 80,
+      "negative_marking": false,
+      "negative_marks": 0,
+      "question": "Analyze the following Java program. What is the output?",
+      "code_language": "Java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        String a = new String(\"code\");\n        String b = new String(\"code\");\n\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n    }\n}",
+      "options": [
+        { "id": "A", "text": "true followed by true" },
+        { "id": "B", "text": "false followed by true" },
+        { "id": "C", "text": "true followed by false" },
+        { "id": "D", "text": "false followed by false" }
+      ]
+    }
+  ]
+}
